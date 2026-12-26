@@ -33,7 +33,7 @@ def assess(record):
         advice = "regression"
     elif failures:
         advice = "repair"
-    elif not held or len(seen) < 2:
+    elif not held or held == len(seen):
         advice = "more_evidence"
     elif wins:
         advice = "candidate"

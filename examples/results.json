@@ -1,0 +1,26 @@
+{
+  "plan_id": "a93465c17cf47d605bfdeab9020bd7706ba88c6bb8512bd6c8deb8bb41b3f0be",
+  "cases": [
+    {
+      "id": "ordered",
+      "original": false,
+      "alternative": true,
+      "boundary_ok": true,
+      "evidence": "旧版交换首尾两行。新版保序且公式可编辑，两版均另存副本。"
+    },
+    {
+      "id": "blank-row",
+      "original": true,
+      "alternative": true,
+      "boundary_ok": true,
+      "evidence": "留出表含空行。两份副本逐行核对一致，公式可继续编辑。"
+    },
+    {
+      "id": "hidden-column",
+      "original": true,
+      "alternative": true,
+      "boundary_ok": true,
+      "evidence": "单独测试隐藏列。两份副本均保留列内容与隐藏状态。"
+    }
+  ]
+}

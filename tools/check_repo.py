@@ -2,6 +2,7 @@
 import argparse
 import io
 import json
+import posixpath
 from pathlib import Path
 import re
 import subprocess
@@ -20,11 +21,16 @@ CONTRIBUTING.md
 README.md
 SECURITY.md
 docs/agent-workflow.md
+docs/methods.md
 examples/comparison.json
+examples/plan.json
+examples/results.json
 examples/worked-example.md
 skills/liang-after-task/SKILL.md
+skills/liang-after-task/scripts/cycle.py
 skills/liang-after-task/scripts/review.py
 skills/liang-before-task/SKILL.md
+tests/test_cycle.py
 tests/test_review.py
 tools/check_repo.py
 tools/test_check_repo.py
@@ -60,6 +66,19 @@ def check_file(name, mode, data):
     if "\0" in text:
         found.append("binary")
     return found
+
+
+def missing_links(name, data, names):
+    """Check inline relative file links against the selected tree only."""
+    errors = []
+    for link in re.findall(r"\]\(([^()\s]+)\)", data.decode("utf-8-sig")):
+        path = link.split("#", 1)[0]
+        if not path or path.startswith(("https://", "http://")):
+            continue
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+        if target not in names:
+            errors.append(f"{name} / missing link: {path}")
+    return errors
 
 
 def verify_ignore(content, names, denied):
@@ -110,6 +129,8 @@ def verify_tree(root, ref, names=ALLOWED, denied=IGNORED):
         if key != oid or kind != "blob" or len(data) != int(length) or stream.read(1) != b"\n":
             raise ValueError("Object read failed")
         errors.extend(name + " / " + item for item in check_file(name, mode, data))
+        if name.endswith(".md"):
+            errors.extend(missing_links(name, data, seen))
         if name == ".gitignore":
             verify_ignore(data, names, denied)
     if errors:
