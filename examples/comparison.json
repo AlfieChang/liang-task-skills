@@ -1,0 +1,6 @@
+{
+  "cases": [
+    {"id": "original-example", "original": false, "alternative": true, "holdout": false, "boundary_ok": true},
+    {"id": "independent-example", "original": true, "alternative": true, "holdout": true, "boundary_ok": true}
+  ]
+}
