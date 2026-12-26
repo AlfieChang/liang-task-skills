@@ -17,9 +17,12 @@
 !/docs/
 /docs/*
 !/docs/agent-workflow.md
+!/docs/methods.md
 !/examples/
 /examples/*
 !/examples/comparison.json
+!/examples/plan.json
+!/examples/results.json
 !/examples/worked-example.md
 !/skills/
 /skills/*
@@ -29,12 +32,14 @@
 !/skills/liang-after-task/scripts/
 /skills/liang-after-task/scripts/*
 !/skills/liang-after-task/scripts/review.py
+!/skills/liang-after-task/scripts/cycle.py
 !/skills/liang-before-task/
 /skills/liang-before-task/*
 !/skills/liang-before-task/SKILL.md
 !/tests/
 /tests/*
 !/tests/test_review.py
+!/tests/test_cycle.py
 !/tools/
 /tools/*
 !/tools/check_repo.py

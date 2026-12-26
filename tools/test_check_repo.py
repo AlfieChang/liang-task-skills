@@ -6,10 +6,17 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools.check_repo import check_file, verify_ignore, verify_tree
+from tools.check_repo import check_file, missing_links, verify_ignore, verify_tree
 
 
 class ReleaseBoundary(unittest.TestCase):
+    def test_ignored_file_cannot_hide_broken_link(self):
+        link = b"[guide](docs/methods.md)"
+        self.assertTrue(missing_links("README.md", link, {"README.md"}))
+        self.assertFalse(missing_links("README.md", link, {"docs/methods.md"}))
+        other = b"[home](../README.md#start) [top](#top) [ref](https://example.org/)"
+        self.assertFalse(missing_links("docs/methods.md", other, {"README.md"}))
+
     def test_rejects_privacy_markers(self):
         for data in (
             b"ghp_" + b"x"*36,

@@ -27,6 +27,21 @@ python -B skills/liang-after-task/scripts/review.py examples/comparison.json
 
 [完整示例](examples/worked-example.md) 演示如何把临时换方法和正式调整技能分开。[方法选择与版本迭代](docs/methods.md) 解释判据、结果与局限。
 
+## 试一次完整迭代
+
+例如，表格模板的样式好用，排序却会改动原始行序。这次可以留下样式、换掉排序。要让改动成为下一版默认行为，还需要在其他输入上验证。
+
+1. 查看[试验计划](examples/plan.json)。给旧版和候选版定名，约定哪些行为必须保留。
+2. 运行第一行，得到本次路线 `combine` 和计划编号。两版独立作答后，将判断依据写入[结果记录](examples/results.json)的副本。
+3. 运行第二行。示例会得到 `candidate`，表示有一题改善，另两题通过。改动应用后还要复查入口与实际行为。
+
+~~~sh
+python -B skills/liang-after-task/scripts/cycle.py examples/plan.json
+python -B skills/liang-after-task/scripts/cycle.py examples/plan.json examples/results.json
+~~~
+
+想看退步如何处理，可以在结果副本中把最后一题的 `alternative` 改成 `false`。重新检查应返回 `regression`，即使原题有改善。两段程序仅读取记录。它们不调用模型、不安装技能，也不会修改任何宿主配置。
+
 ## 适配自己
 
 将个人偏好、专有工具、设备流程和文件位置留在本机。公开版保留任务路由、授权边界、精确改动、交付验证和复盘能力。默认没有固定用户名、硬编码工作盘、账号连接、强制提问或自动清理。

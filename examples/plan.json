@@ -1,0 +1,23 @@
+{
+  "fit": "partial",
+  "requirements_met": true,
+  "within_scope": true,
+  "baseline": "export-1",
+  "candidate": "export-2",
+  "criterion": "按行标识验证顺序，公式仍可编辑，保留隐藏列。原件保持原样。",
+  "rollback": "保留 export-1 副本和变更差异，撤回排序调整后重验三题。",
+  "cases": [
+    {
+      "id": "ordered",
+      "kind": "target"
+    },
+    {
+      "id": "blank-row",
+      "kind": "holdout"
+    },
+    {
+      "id": "hidden-column",
+      "kind": "neighbor"
+    }
+  ]
+}
