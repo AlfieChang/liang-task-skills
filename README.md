@@ -27,6 +27,22 @@ python -B skills/liang-after-task/scripts/review.py examples/comparison.json
 
 [完整示例](examples/worked-example.md) 演示如何把临时换方法和正式调整技能分开。[方法选择与版本迭代](docs/methods.md) 解释判据、结果与局限。
 
+## 从问题找到方法
+
+想把需求交给另一位执行者，可以试试这句。
+
+> 用 $liang-before-task 给同事写一份展品归还核对指令。只读本地表格，重号单列，先给指令，不执行。
+
+[专业提示词模板](skills/liang-before-task/references/prompt.md) 包含一份可直接改写的例子，以及只改一句和保持指定格式的处理办法。[方法选择指南](skills/liang-before-task/references/techniques.md) 用七个具体问题说明何时用消融实验、蒙特卡罗模拟、金字塔原理等方法，分别给出适用条件和验证方式。
+
+### 试算一次超时风险
+
+~~~sh
+python -B skills/liang-before-task/scripts/scenario_risk.py skills/liang-before-task/references/scenario.json
+~~~
+
+示例使用虚构的处理与等待时间。严格超过 20 分钟的比例应接近三分之一，等于期限算按时。只用 Python 标准库，脚本仅读指定文件，不访问网络。参数与局限见[示例说明](skills/liang-before-task/references/techniques.md)。两个技能仍可独立复制，使用新版时请一并保留其子目录。
+
 ## 试一次完整迭代
 
 例如，表格模板的样式好用，排序却会改动原始行序。这次可以留下样式、换掉排序。要让改动成为下一版默认行为，还需要在其他输入上验证。

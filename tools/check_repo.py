@@ -30,12 +30,19 @@ skills/liang-after-task/SKILL.md
 skills/liang-after-task/scripts/cycle.py
 skills/liang-after-task/scripts/review.py
 skills/liang-before-task/SKILL.md
+skills/liang-before-task/references/prompt.md
+skills/liang-before-task/references/scenario.json
+skills/liang-before-task/references/techniques.md
+skills/liang-before-task/scripts/scenario_risk.py
 tests/test_cycle.py
+tests/test_methods.py
 tests/test_review.py
 tools/check_repo.py
 tools/test_check_repo.py
 """.split())
 IGNORED = ["private/notes.md", "local/policy.json", "skills/liang-before-task/README.private.md", "skills/liang-after-task/scripts/result.json", "docs/notes.md", "work/host.json", "backup.zip", "screenshots/private.png", ".env"]
+IGNORED += ["skills/liang-before-task/references/real.json",
+            "skills/liang-before-task/scripts/local.py", "tests/results.json"]
 RULES = {
     "local user path": r'(?i)(?:[a-z]:[\\/]+(?:users|documents and settings|workbuddy|codex)[\\/]|/(?:users|home)/[\w.-]+/)',
     "key material": r'-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----|(?:github_pat_|gh[pousr]_|sk-)[a-zA-Z0-9_-]{16,}',
